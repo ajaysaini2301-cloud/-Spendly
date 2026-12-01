@@ -174,3 +174,39 @@
     .landing-hero-subtitle br { display: none; }
     .preview-stats { grid-template-columns: 1fr; }
 }
+
+/* ------------------------------------------------------------------ */
+/* Video modal                                                         */
+/* ------------------------------------------------------------------ */
+
+.video-modal {
+    margin: auto;
+    width: min(800px, calc(100% - 2rem));
+    border: none;
+    border-radius: 12px;
+    background: #111111;
+    overflow: hidden;
+}
+
+.video-modal::backdrop { background: rgba(0, 0, 0, 0.7); }
+
+.video-modal-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.video-modal-close {
+    align-self: flex-end;
+    padding: 0.25rem 0.9rem;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 1.75rem;
+    cursor: pointer;
+}
+
+.video-modal iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
+}

@@ -89,4 +89,50 @@
     </div>
 </section>
 
+<dialog class="video-modal" id="video-modal" aria-label="How Spendly works">
+    <div class="video-modal-content">
+        <button type="button" class="video-modal-close" id="video-modal-close" aria-label="Close video">&times;</button>
+        <!-- Placeholder video: replace the ID in data-src with your own -->
+        <iframe
+            id="video-modal-frame"
+            data-src="https://www.youtube.com/embed/M7lc1UVf-VE"
+            title="How Spendly works"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen></iframe>
+    </div>
+</dialog>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    (function () {
+        var modal = document.getElementById('video-modal');
+        var frame = document.getElementById('video-modal-frame');
+
+        document.getElementById('how-it-works-btn').addEventListener('click', function () {
+            frame.src = frame.dataset.src;
+            modal.showModal();
+        });
+
+        // Removing src unloads the player, so playback stops
+        function closeModal() {
+            frame.removeAttribute('src');
+            modal.close();
+        }
+
+        document.getElementById('video-modal-close').addEventListener('click', closeModal);
+
+        // A click on the backdrop targets the dialog itself
+        modal.addEventListener('click', function (event) {
+            if (event.target === modal) closeModal();
+        });
+
+        // Escape key
+        modal.addEventListener('cancel', function () {
+            frame.removeAttribute('src');
+        });
+    })();
+</script>
 {% endblock %}
